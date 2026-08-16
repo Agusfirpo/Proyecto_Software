@@ -1,6 +1,8 @@
 using Aplication.Interfaces;
 using Aplication.Use_Case.Estudiantes.GetAll;   
-
+using Infraestructura.Persistence;
+using Microsoft.EntityFrameworkCore;
+using System;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,7 +20,12 @@ builder.Services.AddSwaggerGen();
 
 // custom
 
+builder.Services.AddDbContext<AppDBContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("LocalProjectConnection")));
+
+
 builder.Services.AddTransient<IServiceGetAll, ServiceGetAll>();
+
 
 var app = builder.Build();
 
