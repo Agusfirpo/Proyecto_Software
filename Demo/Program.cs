@@ -1,6 +1,9 @@
 using Aplication.Interfaces;
-using Aplication.Use_Case.Estudiantes.GetAll;   
+using Aplication.Use_Case.Estudiantes;
+using Aplication.Use_Case.Estudiantes.GetAll;
+using Infraestructura.Command;
 using Infraestructura.Persistence;
+using Infraestructura.Querys;
 using Microsoft.EntityFrameworkCore;
 using System;
 
@@ -23,7 +26,9 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<AppDBContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("LocalProjectConnection")));
 
-
+builder.Services.AddScoped<IEstudianteQuery, EstudianteQuery>();
+builder.Services.AddScoped<IEstudianteCommand, EstudianteCommand>();
+builder.Services.AddScoped<IEstudianteService, EstudianteService>();
 builder.Services.AddTransient<IServiceGetAll, ServiceGetAll>();
 
 
